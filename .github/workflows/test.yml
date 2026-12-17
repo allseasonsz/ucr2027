@@ -1,0 +1,17 @@
+name: UCR fare checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fares:
+    runs-on: ubuntu-latest
+    container: php:8.4-cli
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: php tests/check.php
