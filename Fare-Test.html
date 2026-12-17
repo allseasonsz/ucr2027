@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>UCR | Fare test</title>
+<style>body{background:#eaf2ef;color:#153d38;font:16px system-ui;margin:5vw auto;max-width:620px;padding:16px}main{background:white;padding:6%;border-radius:18px}small{letter-spacing:2px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px}input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #b0c8c4;border-radius:8px;font:inherit;margin:6px 0 15px;background:white;color:inherit}article{background:#114940;color:white;padding:20px;border-radius:12px}b{font-size:28px}p{line-height:1.55}</style>
+<main><small>ALL SEASONS · UCR 2027</small><h1>Test a trip fare</h1><p>Sample rates only. Both dates count. Changes stay on this page.</p>
+<label>Trip<select id="trip"><option>Round trip</option><option>Multi-day Uttarakhand tour</option></select></label>
+<section><label>Pickup<input type=date id=a value=2027-05-31></label><label>Return<input type=date id=b value=2027-06-02></label></section>
+<label>New season starts<input type=date id=c value=2027-06-01></label>
+<section><label>Before change · ₹/day<input type=number id=d min=1 value=3000></label><label>From change · ₹/day<input type=number id=e min=1 value=4000></label></section>
+<article aria-live=polite></article><p>Vehicle hire only. This calculator illustrates the pricing rule in JavaScript. Run the PHP tests separately to verify the engine.</p></main>
+<script>
+const out=document.querySelector('article');
+function update(){
+let [a,b,c,d,e]=Array.from(document.querySelectorAll('input'),i=>i.valueAsNumber);
+let days=(b-a)/86400000+1,prior=Math.max(0,Math.min(days,(c-a)/86400000));
+if(![a,b,c,d,e].every(Number.isFinite)||![d,e].every(v=>Number.isSafeInteger(v)&&v>0)||days<=document.querySelector('select').selectedIndex||!Number.isSafeInteger(prior*d+(days-prior)*e)){out.textContent='Check dates and whole-rupee rates. Tours need at least two days.';return}
+out.innerHTML='<b>₹'+(prior*d+(days-prior)*e).toLocaleString('en-IN')+'</b> · '+days+' day(s)<p>'+prior+' × ₹'+d+' + '+(days-prior)+' × ₹'+e+'</p>'}
+document.oninput=update;update()
+</script>
